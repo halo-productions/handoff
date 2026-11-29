@@ -539,11 +539,11 @@ he:{adminCode:"קוד מנהל (למנהלים בלבד)",adminOn:"הרשאת מ
 for(const k in AX)Object.assign(LANGS[k],AX[k]);
 const isAdmin=()=>!!(me&&me.admin);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const INX={en:{v3d:"3D view of the rig",v3dSub:"Turn it with your finger. Tap a light for its channel.",pfChg:"Change photo",pfAdj:"Move / zoom",updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
-es:{v3d:"Vista 3D del rig",v3dSub:"Gira con el dedo. Toca una luz para ver su canal.",pfChg:"Cambiar foto",pfAdj:"Mover / ampliar",updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
-he:{v3d:"תצוגת תלת־ממד של הריג",v3dSub:"מסובבים באצבע. לחיצה על פנס מציגה ערוץ.",pfChg:"החלפת תמונה",pfAdj:"הזזה / זום",updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
-ru:{v3d:"3D-вид рига",v3dSub:"Вращайте пальцем. Нажмите на прибор, чтобы увидеть канал.",pfChg:"Сменить фото",pfAdj:"Сдвинуть / увеличить",updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
-ka:{v3d:"რიგის 3D ხედი",v3dSub:"ატრიალეთ თითით. დააჭირეთ სანათს არხის სანახავად.",pfChg:"ფოტოს შეცვლა",pfAdj:"გადაადგილება / გადიდება",updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
+const INX={en:{vid:"3D walkthrough",vidSub:"Video from the real model.",vidBig:"Video is too big. Keep it under 12 MB.",vidLoad:"Loading video…",vidDel:"Delete video",v3d:"3D view of the rig",v3dSub:"Turn it with your finger. Tap a light for its channel.",pfChg:"Change photo",pfAdj:"Move / zoom",updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
+es:{vid:"Recorrido 3D",vidSub:"Video del modelo real.",vidBig:"El video es muy grande. Máximo 12 MB.",vidLoad:"Cargando video…",vidDel:"Borrar video",v3d:"Vista 3D del rig",v3dSub:"Gira con el dedo. Toca una luz para ver su canal.",pfChg:"Cambiar foto",pfAdj:"Mover / ampliar",updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
+he:{vid:"סיור תלת־ממד",vidSub:"סרטון מהמודל האמיתי.",vidBig:"הסרטון גדול מדי. עד 12 מ״ב.",vidLoad:"טוען סרטון…",vidDel:"מחיקת הסרטון",v3d:"תצוגת תלת־ממד של הריג",v3dSub:"מסובבים באצבע. לחיצה על פנס מציגה ערוץ.",pfChg:"החלפת תמונה",pfAdj:"הזזה / זום",updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
+ru:{vid:"3D-обход",vidSub:"Видео из настоящей модели.",vidBig:"Видео слишком большое. До 12 МБ.",vidLoad:"Загрузка видео…",vidDel:"Удалить видео",v3d:"3D-вид рига",v3dSub:"Вращайте пальцем. Нажмите на прибор, чтобы увидеть канал.",pfChg:"Сменить фото",pfAdj:"Сдвинуть / увеличить",updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
+ka:{vid:"3D ტური",vidSub:"ვიდეო ნამდვილი მოდელიდან.",vidBig:"ვიდეო ძალიან დიდია. მაქს. 12 მბ.",vidLoad:"ვიდეო იტვირთება…",vidDel:"ვიდეოს წაშლა",v3d:"რიგის 3D ხედი",v3dSub:"ატრიალეთ თითით. დააჭირეთ სანათს არხის სანახავად.",pfChg:"ფოტოს შეცვლა",pfAdj:"გადაადგილება / გადიდება",updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
 for(const k in INX)Object.assign(LANGS[k],INX[k]);
 const isApp=()=>!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
 function instBody(root){ let k=/Android/i.test(navigator.userAgent)?"and":"ios", open=0;
@@ -731,7 +731,7 @@ async function createEvent(o){
 /* ---------- EVENT ---------- */
 function openEvent(id,seed){
   ev=seed||events.find(e=>e.id===id); if(!ev) return;
-  const cc=LS.get("halo_c_ev_"+id,null); posts=cc?.posts||[]; spots=cc?.spots||[]; plans=LS.get("halo_c_pl_"+id,[]); pf=""; rig=LS.get("halo_c_rig_"+id,null); db.doc("events/"+id+"/rig/main").get().then(d=>{rig=d.exists?d.data():null; LS.set("halo_c_rig_"+id,rig); if(screen==="event"&&tab==="plans"&&ev&&ev.id===id&&!planBusy)render()}).catch(()=>{}); flt=openEvent.flt||""; openEvent.flt=""; editing=null; showDone=false; tab="status"; q=""; screen="event"; render(); window.scrollTo(0,0);
+  const cc=LS.get("halo_c_ev_"+id,null); posts=cc?.posts||[]; spots=cc?.spots||[]; plans=LS.get("halo_c_pl_"+id,[]); pf=""; rig=LS.get("halo_c_rig_"+id,null); vid=LS.get("halo_c_vid_"+id,null); db.doc("events/"+id+"/vid/main").get().then(d=>{vid=d.exists?d.data():null; LS.set("halo_c_vid_"+id,vid); if(screen==="event"&&tab==="plans"&&ev&&ev.id===id&&!planBusy)render()}).catch(()=>{}); db.doc("events/"+id+"/rig/main").get().then(d=>{rig=d.exists?d.data():null; LS.set("halo_c_rig_"+id,rig); if(screen==="event"&&tab==="plans"&&ev&&ev.id===id&&!planBusy)render()}).catch(()=>{}); flt=openEvent.flt||""; openEvent.flt=""; editing=null; showDone=false; tab="status"; q=""; screen="event"; render(); window.scrollTo(0,0);
   unsub.forEach(f=>f&&f());
   unsub=[
     db.collection("events/"+id+"/posts").orderBy("ts","desc").limit(100).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...clone(d.data())})); LS.set("halo_c_ev_"+id,{posts,spots}); {const a=allItems(),sum={u:a.filter(i=>i.status==="urgent").length,o:a.filter(i=>i.status==="open").length,r:a.filter(i=>i.status==="ready").length}; if(ev&&ev.id===id&&JSON.stringify(ev.sum||null)!==JSON.stringify(sum)){ev.sum=sum;db.doc("events/"+id).update({sum}).catch(()=>{})}} if(screen==="event") render(); loadPhotos();}),
@@ -788,7 +788,7 @@ function eventView(){
     ${head?`<p class="headline">${esc(head)}</p>`:""}
     <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==="status"}" data-tab="status">${ic("list")}${t("tabStatus")}</button><button role="tab" aria-selected="${tab==="where"}" data-tab="where">${ic("pin")}${t("tabWhere")} <em>${spots.length||""}</em></button><button role="tab" aria-selected="${tab==="plans"}" data-tab="plans">${ic("sheet")}${t("tabPlans")} <em>${plans.length||""}</em></button></div>
     <div id="tabBody"></div>
-    <div class="dock">${tab==="status"?`<button class="primary" id="add">${ic("camera")}${t("add")}</button>`:tab==="plans"?(isAdmin()?`<button class="primary" id="addPlan">${ic("plus")}${t("addPlan")}</button><input type="file" id="planFile" accept="image/*,application/pdf,.pdf" multiple hidden>`:""):`<button class="primary" id="addSpot">${ic("pin")}${t("addSpot")}</button>`}</div>`;
+    <div class="dock">${tab==="status"?`<button class="primary" id="add">${ic("camera")}${t("add")}</button>`:tab==="plans"?(isAdmin()?`<button class="primary" id="addPlan">${ic("plus")}${t("addPlan")}</button><input type="file" id="planFile" accept="image/*,application/pdf,.pdf,video/mp4,video/quicktime" multiple hidden>`:""):`<button class="primary" id="addSpot">${ic("pin")}${t("addSpot")}</button>`}</div>`;
   $("addPlan")&&($("addPlan").onclick=()=>$("planFile").click(), $("planFile").onchange=e=>addPlans(e.target.files));
   view.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;editing=null;render()});
   $("evMenu")&&($("evMenu").onclick=evMenu);
@@ -841,6 +841,7 @@ async function deleteEvent(id){
   unsub.forEach(f=>f&&f()); unsub=[]; ev=null; events=events.filter(e=>e.id!==id); LS.set("halo_c_events",events); screen="home"; render();
   try{
     for(const p of P){ for(let n=1;n<=(p.photoCount||0);n++) await db.doc(`${base}/posts/${p.id}/photos/${pad(n)}`).delete().catch(()=>{}); await db.doc(`${base}/posts/${p.id}`).delete().catch(()=>{}); }
+    for(let i=0;i<(vid?.n||0);i++) await db.doc(`${base}/vidparts/c${i}`).delete().catch(()=>{}); await db.doc(`${base}/vid/main`).delete().catch(()=>{});
     for(const s of S){ await db.doc(`${base}/spotphotos/${s.id}`).delete().catch(()=>{}); await db.doc(`${base}/spots/${s.id}`).delete().catch(()=>{}); }
     for(const p of PL){ for(let i=0;i<4;i++) await db.doc(`${base}/planimgs/${p.id}_t${i}`).delete().catch(()=>{}); await db.doc(`${base}/planimgs/${p.id}`).delete().catch(()=>{}); await db.doc(`${base}/plans/${p.id}`).delete().catch(()=>{}); }
     await db.doc(base).delete(); toast(t("del")+" ✓");
@@ -854,15 +855,42 @@ function plansTab(){
   const tb=$("tabBody");
   if(planBusy){ tb.innerHTML=`<div class="busy"><div class="spin"></div><div id="pbusy">${esc(planBusy)}</div><p class="muted">${t("keepOpen")}</p></div>`; return; }
   const r3=rig?`<button class="r3d" id="open3d"><span class="r3i">3D</span><span><b>${t("v3d")}</b><small>${t("v3dSub")}</small></span>${ic("arrow","flip")}</button>`:"";
-  if(!plans.length){ tb.innerHTML=r3+`<div class="empty">${t("noPlans")}</div>`; $("open3d")&&($("open3d").onclick=open3D); return; }
+  const rv=vid?`<button class="r3d" id="openVid"><span class="r3i">▶</span><span><b>${t("vid")}</b><small>${t("vidSub")}</small></span>${ic("arrow","flip")}</button>`:"";
+  if(!plans.length){ tb.innerHTML=rv+r3+`<div class="empty">${t("noPlans")}</div>`; $("open3d")&&($("open3d").onclick=open3D); $("openVid")&&($("openVid").onclick=openVid); return; }
   const used=DEPTS.filter(d=>plans.some(p=>p.dept===d)); if(pf&&!used.includes(pf)) pf="";
   const list=plans.filter(p=>!pf||p.dept===pf).sort((a,b)=>DEPTS.indexOf(a.dept)-DEPTS.indexOf(b.dept)||a.ts-b.ts);
-  tb.innerHTML=r3+`<div class="chips" role="group">${[["",t("allD"),plans.length],...used.map(d=>[d,dn(d),plans.filter(p=>p.dept===d).length])].map(([k,l,n])=>`<button data-pf="${esc(k)}" aria-pressed="${pf===k}">${esc(l)} <em>${n}</em></button>`).join("")}</div>
+  tb.innerHTML=rv+r3+`<div class="chips" role="group">${[["",t("allD"),plans.length],...used.map(d=>[d,dn(d),plans.filter(p=>p.dept===d).length])].map(([k,l,n])=>`<button data-pf="${esc(k)}" aria-pressed="${pf===k}">${esc(l)} <em>${n}</em></button>`).join("")}</div>
     <div class="pgrid">${list.map(p=>`<button class="pl" data-plan="${esc(p.id)}"><img src="${esc(okImg(p.th))}" alt="" loading="lazy"><span><small>${esc(dn(p.dept))}</small><b>${esc(p.title||"")}</b></span></button>`).join("")}</div>`;
   tb.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{pf=b.dataset.pf;render()});
   tb.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>openPlan(b.dataset.plan));
-  $("open3d")&&($("open3d").onclick=open3D);
+  $("open3d")&&($("open3d").onclick=open3D); $("openVid")&&($("openVid").onclick=openVid);
 }
+/* ---------- walkthrough video (stored in parts) ---------- */
+let vid=null; const vidUrl={};
+async function addVideo(f){
+  if(f.size>12e6){ toast(t("vidBig")); return; }
+  planBusy=t("planWorking").replace("{n}","▶"); render();
+  try{
+    const b=new Uint8Array(await f.arrayBuffer()), base=`events/${ev.id}`, SZ=600000, n=Math.ceil(b.length/SZ);
+    for(let i=0;i<(vid?.n||0);i++) await db.doc(`${base}/vidparts/c${i}`).delete().catch(()=>{});
+    for(let i=0;i<n;i++){ let bin=""; const c=b.subarray(i*SZ,(i+1)*SZ); for(let j=0;j<c.length;j+=8192) bin+=String.fromCharCode.apply(null,c.subarray(j,j+8192)); await db.doc(`${base}/vidparts/c${i}`).set({d:btoa(bin)}); $("pbusy")&&($("pbusy").textContent=Math.round((i+1)/n*100)+"%"); }
+    vid={n,type:f.type||"video/mp4",size:b.length,by:me.name||"",byId:me.id||"",ts:Date.now()}; await db.doc(`${base}/vid/main`).set(vid); LS.set("halo_c_vid_"+ev.id,vid); delete vidUrl[ev.id];
+  }catch(e){ toast("✕"); }
+  planBusy=""; render();
+}
+async function openVid(){ if(!vid) return; const id=ev.id, v0=vid;
+  const o=document.createElement("div"); o.className="pv";
+  o.innerHTML=`<div class="pv-bar"><button class="ghost pill" data-a="x">${ic("back","flip")}${t("back")}</button><span><small>3D</small><b>${t("vid")}</b></span>${isAdmin()?`<button class="ghost pill" data-a="d" aria-label="${esc(t("vidDel"))}">${ic("x")}</button>`:""}</div><div class="pv-body" style="display:flex;align-items:center;justify-content:center"><div class="busy" id="vbusy"><div class="spin"></div><div>${t("vidLoad")}</div></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('[data-a="x"]').onclick=()=>o.remove();
+  const del=o.querySelector('[data-a="d"]'); del&&(del.onclick=async()=>{ if(!confirmDel(del)) return; o.remove(); const base=`events/${id}`; vid=null; LS.set("halo_c_vid_"+id,null); delete vidUrl[id]; render(); for(let i=0;i<v0.n;i++) await db.doc(`${base}/vidparts/c${i}`).delete().catch(()=>{}); await db.doc(`${base}/vid/main`).delete().catch(()=>{}); });
+  try{
+    if(!vidUrl[id]){ const parts=new Array(v0.n); let k=0; await Promise.all([0,1,2].map(async()=>{ while(k<v0.n){ const i=k++; const d=await db.doc(`events/${id}/vidparts/c${i}`).get(); const s=atob(d.data().d), u=new Uint8Array(s.length); for(let j=0;j<s.length;j++) u[j]=s.charCodeAt(j); parts[i]=u; } })); vidUrl[id]=URL.createObjectURL(new Blob(parts,{type:v0.type})); }
+    if(!o.isConnected) return;
+    o.querySelector(".pv-body").innerHTML=`<video src="${vidUrl[id]}" controls playsinline autoplay loop style="width:100%;max-height:100%;background:#000"></video>`;
+  }catch(e){ o.remove(); toast("✕"); }
+}
+function confirmDel(b){ if(b.dataset.sure) return true; b.dataset.sure="1"; b.style.color="var(--urgent,#e0563f)"; toast(t("vidDel")+"?"); setTimeout(()=>{delete b.dataset.sure;b.style.color=""},3000); return false; }
 /* ---------- 3D rig view ---------- */
 function loadJs(u){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${u}"]`))return res();const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function open3D(){ if(!rig) return;
@@ -919,8 +947,8 @@ Return ONLY JSON: {"dept":"Lighting|Patch|Video|Sound|Rigging|Stage|Floor|3D|Oth
   await ref.set({title,dept,th:fit(360,1).toDataURL("image/jpeg",.6),by:myName(),byId:me?.id||"",ts:Date.now()+(savePlan.n=(savePlan.n||0)+1)});
   if(src) planImg[ref.id]=src;
 }
-async function addPlans(files){
-  files=[...(files||[])]; if(!files.length) return;
+async function addPlans(files){ files=[...files]; const vf=files.find(f=>(f.type||"").startsWith("video/")); if(vf){ await addVideo(vf); files=files.filter(f=>!(f.type||"").startsWith("video/")); if(!files.length) return; }
+  if(!files.length) return;
   const dept=sample?"":await pickDept(); if(!sample&&!dept) return;
   let done=0,total=0,bad=0; const say=()=>{planBusy=t("planWorking").replace("{n}",total?`${Math.min(done+1,total)} / ${total}`:"…");const e=$("pbusy");if(e)e.textContent=planBusy;else render()};
   say(); const run=[]; const push=async job=>{ while(run.length>=3) await Promise.race(run); const p=job().catch(()=>{bad++}).finally(()=>{done++;run.splice(run.indexOf(p),1);say()}); run.push(p); };
@@ -1336,7 +1364,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="25";
+const APP_VER="26";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
