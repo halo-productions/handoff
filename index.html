@@ -415,6 +415,7 @@ button.cnt[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(
 
 .r3d{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin-top:14px;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--brand) 70%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 45%,var(--panel)),var(--panel) 70%);font-weight:400}
 .m3v{position:absolute;inset-inline:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(8,6,6,.85) 45%);scrollbar-width:none}.m3v::-webkit-scrollbar{display:none}.m3v button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(20,16,16,.82);color:var(--text);font:600 15px/1 inherit;white-space:nowrap}.m3v button[aria-pressed=true]{background:var(--text);color:#141010;border-color:var(--text)}
+.pv:has(.pv-nav) .pv-zoom{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.pv-nav{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:5px;border-radius:999px;background:rgba(20,16,16,.9);border:1px solid var(--line);z-index:3}.pv-nav button{width:52px;height:46px;border-radius:999px;border:0;background:var(--text);color:#141010;font:700 26px/1 inherit}.pv-nav button:disabled{opacity:.25}.pv-nav span{min-width:62px;text-align:center;font:600 15px/1 inherit;color:var(--text)}
 .r3d .r3i{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:400 22px/1 var(--sten);color:var(--text)}
 .r3d span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.r3d b{font-size:18px;font-weight:700}.r3d small{font-size:14px;color:var(--muted)}
 #v3{display:block;overflow:hidden}#v3 canvas{display:block}
@@ -1003,9 +1004,15 @@ async function openPlan(id){
   const p=plans.find(x=>x.id===id); if(!p) return; let z=1;
   const o=document.createElement("div"); o.className="pv";
   o.innerHTML=`<div class="pv-bar"><button class="ghost pill" data-a="x">${ic("back","flip")}${t("back")}</button><span><small>${esc(dn(p.dept))}</small><b>${esc(p.title||"")}</b></span>${isAdmin()?`<button class="ghost pill" data-a="m" aria-label="${esc(t("planMove"))}">${ic("pen")}</button>`:""}</div>
-    <div class="pv-body"><div class="pv-sheet"><img src="${esc(okImg(typeof planImg[id]==="string"?planImg[id]:"")||okImg(p.th))}" alt="${esc(p.title||"")}"></div></div><div class="pv-zoom"><button data-z="-1" aria-label="-">−</button><button data-z="1" aria-label="+">+</button></div>`;
+    <div class="pv-body"><div class="pv-sheet"><img src="${esc(okImg(typeof planImg[id]==="string"?planImg[id]:"")||okImg(p.th))}" alt="${esc(p.title||"")}"></div></div><div class="pv-zoom"><button data-z="-1" aria-label="-">−</button><button data-z="1" aria-label="+">+</button></div><div class="pv-nav" dir="ltr"><button data-nav="-1" aria-label="previous">‹</button><span></span><button data-nav="1" aria-label="next">›</button></div>`;
   document.body.appendChild(o);
   const body=o.querySelector(".pv-body"), sh=body.querySelector(".pv-sheet");
+  // move between sheets without leaving the viewer
+  const order=plans.filter(x=>!pf||x.dept===pf).sort((a,b)=>DEPTS.indexOf(a.dept)-DEPTS.indexOf(b.dept)||a.ts-b.ts).map(x=>x.id), at=order.indexOf(id), nav=o.querySelector(".pv-nav");
+  const go=d=>{const n=order[at+d]; if(n){o.remove();openPlan(n)}};
+  if(order.length<2||at<0) nav.remove(); else { nav.querySelector("span").textContent=(at+1)+" / "+order.length; nav.querySelectorAll("[data-nav]").forEach(bn=>{const d=+bn.dataset.nav; bn.disabled=!order[at+d]; bn.onclick=()=>go(d)});
+    let sx=0,sy=0,st=0; body.addEventListener("touchstart",e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now()}else st=0},{passive:true});
+    body.addEventListener("touchend",e=>{if(!st||e.touches.length)return;const c=e.changedTouches[0],dx=c.clientX-sx,dy=c.clientY-sy; if(Date.now()-st<600&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&body.scrollWidth<=body.clientWidth+4) go(dx<0?1:-1)},{passive:true}); }
   const setZ=(n,fx=.5,fy=.5)=>{const px=(body.scrollLeft+body.clientWidth*fx)/body.scrollWidth,py=(body.scrollTop+body.clientHeight*fy)/body.scrollHeight;z=Math.max(1,Math.min(10,n));sh.style.width=(z*100)+"%";body.scrollLeft=px*body.scrollWidth-body.clientWidth*fx;body.scrollTop=py*body.scrollHeight-body.clientHeight*fy};
   o.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>setZ(z*(+b.dataset.z>0?1.7:1/1.7)));
   // wide sheets on an upright phone open filling the height, so text is readable straight away
@@ -1397,7 +1404,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="28";
+const APP_VER="29";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
