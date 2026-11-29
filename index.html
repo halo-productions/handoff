@@ -1008,6 +1008,9 @@ async function openPlan(id){
   const body=o.querySelector(".pv-body"), sh=body.querySelector(".pv-sheet");
   const setZ=(n,fx=.5,fy=.5)=>{const px=(body.scrollLeft+body.clientWidth*fx)/body.scrollWidth,py=(body.scrollTop+body.clientHeight*fy)/body.scrollHeight;z=Math.max(1,Math.min(10,n));sh.style.width=(z*100)+"%";body.scrollLeft=px*body.scrollWidth-body.clientWidth*fx;body.scrollTop=py*body.scrollHeight-body.clientHeight*fy};
   o.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>setZ(z*(+b.dataset.z>0?1.7:1/1.7)));
+  // wide sheets on an upright phone open filling the height, so text is readable straight away
+  let fitted=false; const autoFit=()=>{ if(fitted||z!==1||!o.isConnected) return; const h=sh.offsetHeight,bh=body.clientHeight; if(h<60) return; fitted=true; if(h<bh*.62){ setZ(Math.min(6,bh*.98/h),0,0); body.scrollLeft=(body.scrollWidth-body.clientWidth)/2*(getComputedStyle(body).direction==="rtl"?-1:1); body.scrollTop=0; } };
+  if(window.ResizeObserver){ const ro=new ResizeObserver(()=>{ if(fitted){ro.disconnect();return} requestAnimationFrame(autoFit) }); ro.observe(sh); } sh.addEventListener("load",()=>requestAnimationFrame(autoFit),true);
   // pinch with two fingers, double-tap to jump in and out
   let d0=0,z0=1,lastTap=0; const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
   body.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e);z0=z}},{passive:true});
@@ -1394,7 +1397,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="27";
+const APP_VER="28";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
