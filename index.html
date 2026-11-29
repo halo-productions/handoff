@@ -528,11 +528,11 @@ he:{adminCode:"קוד מנהל (למנהלים בלבד)",adminOn:"הרשאת מ
 for(const k in AX)Object.assign(LANGS[k],AX[k]);
 const isAdmin=()=>!!(me&&me.admin);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const INX={en:{updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
-es:{updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
-he:{updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
-ru:{updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
-ka:{updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
+const INX={en:{pfChg:"Change photo",pfAdj:"Move / zoom",updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
+es:{pfChg:"Cambiar foto",pfAdj:"Mover / ampliar",updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
+he:{pfChg:"החלפת תמונה",pfAdj:"הזזה / זום",updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
+ru:{pfChg:"Сменить фото",pfAdj:"Сдвинуть / увеличить",updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
+ka:{pfChg:"ფოტოს შეცვლა",pfAdj:"გადაადგილება / გადიდება",updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
 for(const k in INX)Object.assign(LANGS[k],INX[k]);
 const isApp=()=>!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
 function instBody(root){ let k=/Android/i.test(navigator.userAgent)?"and":"ios", open=0;
@@ -604,7 +604,7 @@ function who(id,name){const n=crew[id]?.name||name;return n?`<span class="who">$
 function drawMe(){const b=$("meBtn"); if(b){b.hidden=!me; b.innerHTML=me?av(me.id,me.name):""; b.setAttribute("aria-label",t("profile"))}}
 async function avatar(file){const bmp=await createImageBitmap(file),s=Math.min(bmp.width,bmp.height),cv=document.createElement("canvas");cv.width=cv.height=96;cv.getContext("2d").drawImage(bmp,(bmp.width-s)/2,(bmp.height-s)/2,s,s,0,0,96,96);return cv.toDataURL("image/jpeg",.8)}
 function cropPhoto(file){return new Promise(res=>{
-  const u=URL.createObjectURL(file), im=new Image(); im.onerror=()=>{URL.revokeObjectURL(u);res(null)};
+  const blob=typeof file!=="string", u=blob?URL.createObjectURL(file):file, im=new Image(); im.onerror=()=>{blob&&URL.revokeObjectURL(u);res(null)};
   im.onload=()=>{ const V=Math.min(300,innerWidth-48), w=im.naturalWidth, h=im.naturalHeight, s0=V/Math.min(w,h); let s=s0,x=0,y=0;
     const o=document.createElement("div"); o.id="crop";
     o.innerHTML=`<div class="sheet-t" style="text-align:center">${t("cropT")}</div><div class="cr-box" style="width:${V}px;height:${V}px"><img src="${u}" alt="" draggable="false"><i></i></div><input type="range" min="1" max="4" step="0.01" value="1" aria-label="zoom"><div class="cr-btns"><button class="ghost" data-a="n">${t("cancel")}</button><button class="primary" data-a="y">${t("save")}</button></div>`;
@@ -616,15 +616,16 @@ function cropPhoto(file){return new Promise(res=>{
     box.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return; if(pts.size===1){x+=e.clientX-p[0];y+=e.clientY-p[1]} pts.set(e.pointerId,[e.clientX,e.clientY]);
       if(pts.size===2&&d0){const [a,b]=[...pts.values()];s=Math.max(s0,Math.min(s0*4,s1*Math.hypot(a[0]-b[0],a[1]-b[1])/d0));rng.value=s/s0} put()};
     box.onpointerup=box.onpointercancel=e=>{pts.delete(e.pointerId);d0=0};
-    const end=v=>{o.remove();URL.revokeObjectURL(u);res(v)};
+    const end=v=>{o.remove();blob&&URL.revokeObjectURL(u);res(v)};
     o.querySelector('[data-a="n"]').onclick=()=>end(null);
     o.querySelector('[data-a="y"]').onclick=()=>{const c=document.createElement("canvas");c.width=c.height=192;const L=V/2+x-w*s/2,T=V/2+y-h*s/2;c.getContext("2d").drawImage(im,-L/s,-T/s,V/s,V/s,0,0,192,192);end(c.toDataURL("image/jpeg",.82))};
   }; im.src=u; })}
 function profileScreen(first){return new Promise(res=>{
-  let ph=me?.photo||"",n=me?.name||"",r=me?.role||"",ac="",showA=false,taps=0;
+  let ph=me?.photo||"",n=me?.name||"",r=me?.role||"",ac="",showA=false,taps=0,orig="";
   const g=document.createElement("form"); g.id="prof"; g.autocomplete="off";
   const draw=()=>{g.innerHTML=`<div class="sheet-t" id="pfT" style="font-size:28px;margin:0">${t("profile")}</div>
-    <label class="pf-ph">${ph?`<img src="${esc(ph)}" alt="">`:`<i>${ic("camera")}</i>`}<span>${t("addPhoto")}</span><input type="file" accept="image/*" id="pfFile"></label>
+    <label class="pf-ph">${ph?`<img src="${esc(ph)}" alt="">`:`<i>${ic("camera")}</i>`}<span>${ph?t("pfChg"):t("addPhoto")}</span><input type="file" accept="image/*" id="pfFile"></label>
+    ${ph?`<button class="ghost pill" type="button" id="pfAdj" style="align-self:flex-start;min-height:0;margin-top:10px;font-size:15px">${ic("search")}${t("pfAdj")}</button>`:""}
     <label class="lbl" for="pfN">${t("yourName")}</label><input type="text" id="pfN" value="${esc(n)}">
     <label class="lbl" for="pfR">${t("role")}</label><input type="text" id="pfR" placeholder="${esc(t("rolePh"))}" value="${esc(r)}">
     ${me?.admin?`<p class="muted" style="margin:16px 2px 0;color:var(--ok)">${t("adminOn")}</p>`:(showA?`<label class="lbl" for="pfA">${t("adminCode")}</label><input type="text" id="pfA" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(ac)}">`:"")}
@@ -632,8 +633,9 @@ function profileScreen(first){return new Promise(res=>{
     const pa=g.querySelector("#pfA"); if(pa)pa.oninput=e=>ac=e.target.value;
     g.querySelector("#pfT").onclick=()=>{if(++taps>=5&&!showA&&!me?.admin){showA=true;draw();const x=g.querySelector("#pfA");x&&x.focus()}};
     g.querySelector("#pfN").oninput=e=>n=e.target.value; g.querySelector("#pfR").oninput=e=>r=e.target.value;
-    g.querySelector("#pfFile").onchange=async e=>{const f=e.target.files[0]; if(!f)return; const c=await cropPhoto(f); if(c) ph=c; draw()};
-    const x=g.querySelector("#pfX"); if(x)x.onclick=()=>{g.remove();res(false)};};
+    g.querySelector("#pfFile").onchange=async e=>{const f=e.target.files[0]; if(!f)return; orig&&orig.startsWith("blob:")&&URL.revokeObjectURL(orig); orig=URL.createObjectURL(f); const c=await cropPhoto(orig); if(c) ph=c; draw()};
+    const x=g.querySelector("#pfX"); if(x)x.onclick=()=>{g.remove();res(false)};
+    const aj=g.querySelector("#pfAdj"); if(aj)aj.onclick=async()=>{const c=await cropPhoto(orig||ph); if(c){ph=c;draw()}};};
   draw(); document.body.appendChild(g);
   g.onsubmit=async e=>{e.preventDefault(); if(!n.trim()){g.querySelector("#pfN").focus();return}
     let adm=!!me?.admin; if(ac.trim()){ const H=(window.HALO_CONFIG||{}).ADMIN_HASH; if(H&&await sha(ac.trim().toLowerCase())===H){adm=true;toast(t("adminOn"))} else {toast(t("adminBad"));return} }
@@ -1293,7 +1295,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="22";
+const APP_VER="23";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
