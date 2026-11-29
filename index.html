@@ -247,6 +247,7 @@ h1{font-size:34px;letter-spacing:-.01em}
 .live{width:9px;height:9px;border-radius:50%;background:var(--bad);animation:pulse 1.8s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 70%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .tn-name{display:block;font:700 30px/1.1 Rubik,"Noto Sans Georgian",sans-serif;margin:12px 0 16px;overflow-wrap:anywhere}
+.tn-venue{display:flex;align-items:center;gap:6px;margin:-8px 0 16px;font-size:16px;color:color-mix(in srgb,var(--text) 80%,transparent)}.tn-venue .ic{width:17px;height:17px}
 .tn-foot{display:flex;align-items:center;gap:10px;border-top:1px solid color-mix(in srgb,var(--text) 16%,transparent);padding-top:12px;font-size:15px;font-weight:500;color:color-mix(in srgb,var(--text) 82%,transparent)}
 .tn-foot .ic{margin-inline-start:auto}
 .today-db .db,.tonight .db{background:var(--brand);color:#fff}.tonight .db small{color:#fff;opacity:.8}
@@ -410,6 +411,7 @@ button.cnt[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(
 #inst #instGo{color:var(--btn-text);margin-top:8px}
 #crop{direction:ltr}
 #upd{position:fixed;z-index:90;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#111;border-radius:99px;padding:10px 18px;font-size:15px;box-shadow:0 10px 26px -10px #000;white-space:nowrap}
+.venue{display:flex;align-items:flex-start;gap:8px;margin-top:8px;color:var(--text);text-decoration:none}.venue .ic{margin-top:2px;color:var(--brand);stroke:var(--bad)}.venue span{display:flex;flex-direction:column}.venue b{font-weight:600;font-size:16px}.venue small{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -689,8 +691,8 @@ function render(){ try{
 function home(){
   const today=iso(Date.now());
   const T=events.filter(e=>evDate(e)===today), U=events.filter(e=>evDate(e)>today).sort((a,b)=>evDate(a).localeCompare(evDate(b))), P=events.filter(e=>evDate(e)<today).sort((a,b)=>evDate(b).localeCompare(evDate(a))||b.updatedAt-a.updatedAt);
-  const row=e=>`<button class="evrow" data-ev="${esc(e.id)}">${dateBox(evDate(e))}<span class="evm"><b>${esc(e.name)}</b><span>${dayLabel(evDate(e))} · ${t("updated")} ${ago(e.updatedAt)}</span></span>${ic("arrow","flip")}</button>`;
-  const hero=e=>`<button class="tonight" data-ev="${esc(e.id)}"><span class="tn-top"><i class="live"></i>${t("today")}</span><b class="tn-name">${esc(e.name)}</b>${e.sum?`<span class="tn-stats"><span class="u ${e.sum.u?"has":""}" data-go="urgent"><b>${+e.sum.u||0}</b>${t("n_urgent")}</span><span class="o ${e.sum.o?"has":""}" data-go="open"><b>${+e.sum.o||0}</b>${t("n_open")}</span><span class="r ${e.sum.r?"has":""}" data-go="ready"><b>${+e.sum.r||0}</b>${t("n_ready")}</span></span>`:""}<span class="tn-foot">${t("updated")} ${ago(e.updatedAt)}${ic("arrow","flip")}</span></button>`;
+  const row=e=>`<button class="evrow" data-ev="${esc(e.id)}">${dateBox(evDate(e))}<span class="evm"><b>${esc(e.name)}</b><span>${e.venue?esc(e.venue)+" · ":""}${dayLabel(evDate(e))}</span></span>${ic("arrow","flip")}</button>`;
+  const hero=e=>`<button class="tonight" data-ev="${esc(e.id)}"><span class="tn-top"><i class="live"></i>${t("today")}</span><b class="tn-name">${esc(e.name)}</b>${e.venue?`<span class="tn-venue">${ic("pin")}${esc(e.venue)}</span>`:""}${e.sum?`<span class="tn-stats"><span class="u ${e.sum.u?"has":""}" data-go="urgent"><b>${+e.sum.u||0}</b>${t("n_urgent")}</span><span class="o ${e.sum.o?"has":""}" data-go="open"><b>${+e.sum.o||0}</b>${t("n_open")}</span><span class="r ${e.sum.r?"has":""}" data-go="ready"><b>${+e.sum.r||0}</b>${t("n_ready")}</span></span>`:""}<span class="tn-foot">${t("updated")} ${ago(e.updatedAt)}${ic("arrow","flip")}</span></button>`;
   const grp=(title,list,cls="")=>list.length?`<div class="h2 ${cls}">${title} <span class="n">${list.length}</span></div>${list.map(row).join("")}`:"";
   view.innerHTML=`<div><h1>${t("events")}</h1><div class="hello">${dayLabel(today)}</div></div>
     ${T.map(hero).join("")}
@@ -771,7 +773,7 @@ function eventView(){
   const openList=[...U,...O];
   const head=posts[0]?.data?tx(posts[0].data.hx,posts[0].data.headline):"";
   view.innerHTML=`
-    <div class="evh">${dateBox(evDate(ev))}<div style="flex:1"><h1>${esc(ev.name)}</h1><div class="sub">${dayLabel(evDate(ev))}</div></div>${isAdmin()?`<button class="ghost pill" id="evMenu" aria-label="${esc(t("evEdit"))}">${ic("pen")}</button>`:""}</div>
+    <div class="evh">${dateBox(evDate(ev))}<div style="flex:1"><h1>${esc(ev.name)}</h1><div class="sub">${dayLabel(evDate(ev))}</div>${ev.venue||ev.addr?`<a class="venue" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([ev.venue,ev.addr].filter(Boolean).join(", "))}" target="_blank" rel="noopener">${ic("pin")}<span>${ev.venue?`<b>${esc(ev.venue)}</b>`:""}${ev.addr?`<small>${esc(ev.addr)}</small>`:""}</span></a>`:""}</div>${isAdmin()?`<button class="ghost pill" id="evMenu" aria-label="${esc(t("evEdit"))}">${ic("pen")}</button>`:""}</div>
     <div class="sub upd">${posts[0]?`${t("updated")}: ${when(posts[0].ts)}${posts[0].by?" · "+who(posts[0].byId,posts[0].by):""}`:t("noUpd")}</div>
     <div class="counts">${[["urgent",U.length],["open",O.length],["ready",R.length]].map(([k,n])=>`<button class="cnt ${k}${n?" has":""}" data-flt="${k}" aria-pressed="${flt===k}"><b>${n}</b><span>${dot(k)}${t("n_"+k)}</span></button>`).join("")}</div>
     ${head?`<p class="headline">${esc(head)}</p>`:""}
@@ -1295,7 +1297,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="23";
+const APP_VER="24";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
