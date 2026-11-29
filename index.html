@@ -409,6 +409,7 @@ button.cnt[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(
 .cr-btns{display:flex;gap:10px;width:min(300px,80vw)}.cr-btns button{flex:1;min-height:54px;border-radius:16px;font-size:17px}
 #inst #instGo{color:var(--btn-text);margin-top:8px}
 #crop{direction:ltr}
+#upd{position:fixed;z-index:90;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#111;border-radius:99px;padding:10px 18px;font-size:15px;box-shadow:0 10px 26px -10px #000;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -527,11 +528,11 @@ he:{adminCode:"קוד מנהל (למנהלים בלבד)",adminOn:"הרשאת מ
 for(const k in AX)Object.assign(LANGS[k],AX[k]);
 const isAdmin=()=>!!(me&&me.admin);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const INX={en:{instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
-es:{instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
-he:{instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
-ru:{instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
-ka:{instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
+const INX={en:{updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
+es:{updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
+he:{updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
+ru:{updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
+ka:{updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
 for(const k in INX)Object.assign(LANGS[k],INX[k]);
 const isApp=()=>!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
 function instBody(root){ let k=/Android/i.test(navigator.userAgent)?"and":"ios", open=0;
@@ -1291,6 +1292,15 @@ if(!isApp()&&/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)){let seen="";
 init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
+const APP_VER="22";
+async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
+    const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
+    if(!typing){ location.reload(); return; }
+    if(!document.getElementById("upd")){ const b=document.createElement("button"); b.id="upd"; b.textContent=t("updReady"); b.onclick=()=>location.reload(); document.body.appendChild(b); } }catch{} }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkVer()});
+setInterval(checkVer,10*60*1000);
+
 </script>
 </body>
 </html>
