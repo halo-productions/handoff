@@ -412,6 +412,15 @@ button.cnt[aria-pressed=true]{border-color:var(--text);box-shadow:0 0 0 2px var(
 #crop{direction:ltr}
 #upd{position:fixed;z-index:90;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--ok);color:#111;border-radius:99px;padding:10px 18px;font-size:15px;box-shadow:0 10px 26px -10px #000;white-space:nowrap}
 .venue{display:flex;align-items:flex-start;gap:8px;margin-top:8px;color:var(--text);text-decoration:none}.venue .ic{margin-top:2px;color:var(--brand);stroke:var(--bad)}.venue span{display:flex;flex-direction:column}.venue b{font-weight:600;font-size:16px}.venue small{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.r3d{display:flex;align-items:center;gap:14px;width:100%;text-align:start;margin-top:14px;padding:14px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--brand) 70%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--brand) 45%,var(--panel)),var(--panel) 70%);font-weight:400}
+.r3d .r3i{flex:none;width:52px;height:52px;border-radius:14px;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:400 22px/1 var(--sten);color:var(--text)}
+.r3d span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}.r3d b{font-size:18px;font-weight:700}.r3d small{font-size:14px;color:var(--muted)}
+#v3{display:block;overflow:hidden}#v3 canvas{display:block}
+.v3tip{position:absolute;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;color:var(--muted);pointer-events:none}
+.v3tip.on{color:#111;background:var(--btn);border-radius:14px;padding:12px;font-size:17px;box-shadow:0 10px 26px -10px #000}
+.v3key{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:0 10px;direction:ltr}
+.v3key span{display:flex;align-items:center;gap:5px}.v3key i{width:9px;height:9px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -530,11 +539,11 @@ he:{adminCode:"קוד מנהל (למנהלים בלבד)",adminOn:"הרשאת מ
 for(const k in AX)Object.assign(LANGS[k],AX[k]);
 const isAdmin=()=>!!(me&&me.admin);
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-const INX={en:{pfChg:"Change photo",pfAdj:"Move / zoom",updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
-es:{pfChg:"Cambiar foto",pfAdj:"Mover / ampliar",updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
-he:{pfChg:"החלפת תמונה",pfAdj:"הזזה / זום",updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
-ru:{pfChg:"Сменить фото",pfAdj:"Сдвинуть / увеличить",updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
-ka:{pfChg:"ფოტოს შეცვლა",pfAdj:"გადაადგილება / გადიდება",updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
+const INX={en:{v3d:"3D view of the rig",v3dSub:"Turn it with your finger. Tap a light for its channel.",pfChg:"Change photo",pfAdj:"Move / zoom",updReady:"New version ready. Tap to update.",instNow:"Install now",cropT:"Move and zoom",instTap:"Tap a step to see a picture.",instSkip:"Continue in the browser",instT:"Put HALO on your home screen",ios1:"Tap the ☰ button at the bottom, then Share",ios2:"Tap “View More”, then “Add to Home Screen”",ios3:"Tap Add. From now on, open HALO from your home screen.",and1:"Tap ⋮ at the top right",and2:"Tap “Install app” or “Add to Home screen”",and3:"Tap Install. From now on, open HALO from your home screen.",instOk:"Got it",instBtn:"How to install",instSaf:"On iPhone this only works in Safari."},
+es:{v3d:"Vista 3D del rig",v3dSub:"Gira con el dedo. Toca una luz para ver su canal.",pfChg:"Cambiar foto",pfAdj:"Mover / ampliar",updReady:"Nueva versión lista. Toca para actualizar.",instNow:"Instalar ahora",cropT:"Mueve y amplía",instTap:"Toca un paso para ver la imagen.",instSkip:"Seguir en el navegador",instT:"Pon HALO en tu pantalla de inicio",ios1:"Toca el botón ☰ abajo y luego Compartir",ios2:"Toca “Ver más” y luego “Agregar a inicio”",ios3:"Toca Agregar. Desde ahora abre HALO desde tu pantalla de inicio.",and1:"Toca ⋮ arriba a la derecha",and2:"Toca “Instalar app” o “Agregar a pantalla principal”",and3:"Toca Instalar. Desde ahora abre HALO desde tu pantalla de inicio.",instOk:"Entendido",instBtn:"Cómo instalar",instSaf:"En iPhone solo funciona en Safari."},
+he:{v3d:"תצוגת תלת־ממד של הריג",v3dSub:"מסובבים באצבע. לחיצה על פנס מציגה ערוץ.",pfChg:"החלפת תמונה",pfAdj:"הזזה / זום",updReady:"יש גרסה חדשה. לחיצה לעדכון.",instNow:"התקנה עכשיו",cropT:"הזז והגדל",instTap:"לחיצה על שלב מציגה תמונה.",instSkip:"להמשיך בדפדפן",instT:"שמים את HALO על מסך הבית",ios1:"לוחצים על הכפתור ☰ למטה, ואז Share",ios2:"לוחצים View More, ואז Add to Home Screen",ios3:"לוחצים Add. מעכשיו פותחים את HALO ממסך הבית.",and1:"לוחצים על ⋮ למעלה מימין",and2:"לוחצים Install app או Add to Home screen",and3:"לוחצים Install. מעכשיו פותחים את HALO ממסך הבית.",instOk:"הבנתי",instBtn:"איך מתקינים",instSaf:"באייפון זה עובד רק ב-Safari."},
+ru:{v3d:"3D-вид рига",v3dSub:"Вращайте пальцем. Нажмите на прибор, чтобы увидеть канал.",pfChg:"Сменить фото",pfAdj:"Сдвинуть / увеличить",updReady:"Доступна новая версия. Нажмите, чтобы обновить.",instNow:"Установить сейчас",cropT:"Переместите и увеличьте",instTap:"Нажмите на шаг, чтобы увидеть картинку.",instSkip:"Продолжить в браузере",instT:"Добавьте HALO на главный экран",ios1:"Нажмите кнопку ☰ внизу, затем «Поделиться»",ios2:"Нажмите «Ещё», затем «На экран „Домой“»",ios3:"Нажмите «Добавить». Теперь открывайте HALO с главного экрана.",and1:"Нажмите ⋮ вверху справа",and2:"Нажмите «Установить приложение» или «Добавить на главный экран»",and3:"Нажмите «Установить». Теперь открывайте HALO с главного экрана.",instOk:"Понятно",instBtn:"Как установить",instSaf:"На iPhone это работает только в Safari."},
+ka:{v3d:"რიგის 3D ხედი",v3dSub:"ატრიალეთ თითით. დააჭირეთ სანათს არხის სანახავად.",pfChg:"ფოტოს შეცვლა",pfAdj:"გადაადგილება / გადიდება",updReady:"ახალი ვერსია მზადაა. დააჭირეთ განახლებისთვის.",instNow:"დააყენე ახლა",cropT:"გადაადგილეთ და გაადიდეთ",instTap:"დააჭირეთ ნაბიჯს სურათის სანახავად.",instSkip:"ბრაუზერში გაგრძელება",instT:"დაამატეთ HALO მთავარ ეკრანზე",ios1:"დააჭირეთ ☰ ღილაკს ქვემოთ, შემდეგ Share",ios2:"დააჭირეთ „View More“, შემდეგ „Add to Home Screen“",ios3:"დააჭირეთ Add. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",and1:"დააჭირეთ ⋮ ზემოთ მარჯვნივ",and2:"დააჭირეთ „Install app“ ან „Add to Home screen“",and3:"დააჭირეთ Install. ამიერიდან გახსენით HALO მთავარი ეკრანიდან.",instOk:"გასაგებია",instBtn:"როგორ დავაყენო",instSaf:"iPhone-ზე მუშაობს მხოლოდ Safari-ში."}};
 for(const k in INX)Object.assign(LANGS[k],INX[k]);
 const isApp=()=>!!(navigator.standalone||matchMedia("(display-mode: standalone)").matches);
 function instBody(root){ let k=/Android/i.test(navigator.userAgent)?"and":"ios", open=0;
@@ -573,7 +582,7 @@ const view=$("view"), back=$("back");
 let db=null, sample=null, imgMax=0, vision=null;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let events=LS.get("halo_c_events",[]), legacy=[], screen="home", tab="status";
-let ev=null, posts=[], spots=[], unsub=[], plans=[], planImg={}, pf="", planBusy="", flt="";
+let ev=null, posts=[], spots=[], unsub=[], plans=[], planImg={}, pf="", planBusy="", flt="", rig=null;
 let photoCache={}, spotPhoto={};
 let draft=null, sdraft=null, legacyId=null;
 let busy=false, progress="", editing=null, showDone=false, loading=false, zoomClose=null, legacyPhotos=[], q="";
@@ -722,7 +731,7 @@ async function createEvent(o){
 /* ---------- EVENT ---------- */
 function openEvent(id,seed){
   ev=seed||events.find(e=>e.id===id); if(!ev) return;
-  const cc=LS.get("halo_c_ev_"+id,null); posts=cc?.posts||[]; spots=cc?.spots||[]; plans=LS.get("halo_c_pl_"+id,[]); pf=""; flt=openEvent.flt||""; openEvent.flt=""; editing=null; showDone=false; tab="status"; q=""; screen="event"; render(); window.scrollTo(0,0);
+  const cc=LS.get("halo_c_ev_"+id,null); posts=cc?.posts||[]; spots=cc?.spots||[]; plans=LS.get("halo_c_pl_"+id,[]); pf=""; rig=LS.get("halo_c_rig_"+id,null); db.doc("events/"+id+"/rig/main").get().then(d=>{rig=d.exists?d.data():null; LS.set("halo_c_rig_"+id,rig); if(screen==="event"&&tab==="plans"&&ev&&ev.id===id&&!planBusy)render()}).catch(()=>{}); flt=openEvent.flt||""; openEvent.flt=""; editing=null; showDone=false; tab="status"; q=""; screen="event"; render(); window.scrollTo(0,0);
   unsub.forEach(f=>f&&f());
   unsub=[
     db.collection("events/"+id+"/posts").orderBy("ts","desc").limit(100).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...clone(d.data())})); LS.set("halo_c_ev_"+id,{posts,spots}); {const a=allItems(),sum={u:a.filter(i=>i.status==="urgent").length,o:a.filter(i=>i.status==="open").length,r:a.filter(i=>i.status==="ready").length}; if(ev&&ev.id===id&&JSON.stringify(ev.sum||null)!==JSON.stringify(sum)){ev.sum=sum;db.doc("events/"+id).update({sum}).catch(()=>{})}} if(screen==="event") render(); loadPhotos();}),
@@ -844,13 +853,43 @@ const okImg=u=>/^data:image\//.test(u||"")?u:"";
 function plansTab(){
   const tb=$("tabBody");
   if(planBusy){ tb.innerHTML=`<div class="busy"><div class="spin"></div><div id="pbusy">${esc(planBusy)}</div><p class="muted">${t("keepOpen")}</p></div>`; return; }
-  if(!plans.length){ tb.innerHTML=`<div class="empty">${t("noPlans")}</div>`; return; }
+  const r3=rig?`<button class="r3d" id="open3d"><span class="r3i">3D</span><span><b>${t("v3d")}</b><small>${t("v3dSub")}</small></span>${ic("arrow","flip")}</button>`:"";
+  if(!plans.length){ tb.innerHTML=r3+`<div class="empty">${t("noPlans")}</div>`; $("open3d")&&($("open3d").onclick=open3D); return; }
   const used=DEPTS.filter(d=>plans.some(p=>p.dept===d)); if(pf&&!used.includes(pf)) pf="";
   const list=plans.filter(p=>!pf||p.dept===pf).sort((a,b)=>DEPTS.indexOf(a.dept)-DEPTS.indexOf(b.dept)||a.ts-b.ts);
-  tb.innerHTML=`<div class="chips" role="group">${[["",t("allD"),plans.length],...used.map(d=>[d,dn(d),plans.filter(p=>p.dept===d).length])].map(([k,l,n])=>`<button data-pf="${esc(k)}" aria-pressed="${pf===k}">${esc(l)} <em>${n}</em></button>`).join("")}</div>
+  tb.innerHTML=r3+`<div class="chips" role="group">${[["",t("allD"),plans.length],...used.map(d=>[d,dn(d),plans.filter(p=>p.dept===d).length])].map(([k,l,n])=>`<button data-pf="${esc(k)}" aria-pressed="${pf===k}">${esc(l)} <em>${n}</em></button>`).join("")}</div>
     <div class="pgrid">${list.map(p=>`<button class="pl" data-plan="${esc(p.id)}"><img src="${esc(okImg(p.th))}" alt="" loading="lazy"><span><small>${esc(dn(p.dept))}</small><b>${esc(p.title||"")}</b></span></button>`).join("")}</div>`;
   tb.querySelectorAll("[data-pf]").forEach(b=>b.onclick=()=>{pf=b.dataset.pf;render()});
   tb.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>openPlan(b.dataset.plan));
+  $("open3d")&&($("open3d").onclick=open3D);
+}
+/* ---------- 3D rig view ---------- */
+function loadJs(u){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${u}"]`))return res();const s=document.createElement("script");s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function open3D(){ if(!rig) return;
+  const o=document.createElement("div"); o.className="pv";
+  o.innerHTML=`<div class="pv-bar"><button class="ghost pill" data-a="x">${ic("back","flip")}${t("back")}</button><span><small>3D</small><b>${esc(ev.name)}</b></span></div><div class="pv-body" id="v3" style="background:#0b0909;touch-action:none"><div class="busy" style="margin:auto"><div class="spin"></div></div></div><div class="v3tip" id="v3tip">${t("v3dSub")}</div><div class="v3key">${Object.entries(rig.types||{}).map(([k,v])=>`<span><i style="background:${esc(v.c)}"></i>${esc(v.n)}</span>`).join("")}</div>`;
+  document.body.appendChild(o); let alive=true, raf=0; o.querySelector('[data-a="x"]').onclick=()=>{alive=false;cancelAnimationFrame(raf);o.remove()};
+  try{ await loadJs("https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"); await loadJs("https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"); }catch{ o.querySelector("#v3").innerHTML=`<div class="empty" style="margin:auto">${t("notSaved")}</div>`; return; }
+  if(!alive) return; const T=window.THREE, box=o.querySelector("#v3"); box.innerHTML="";
+  const W=box.clientWidth,H=box.clientHeight, sc=new T.Scene(); sc.background=new T.Color(0x0b0909); sc.fog=new T.Fog(0x0b0909,160,520);
+  const cam=new T.PerspectiveCamera(50,W/H,.5,2000), rn=new T.WebGLRenderer({antialias:true}); rn.setPixelRatio(Math.min(2,devicePixelRatio)); rn.setSize(W,H); box.appendChild(rn.domElement);
+  const c0=rig.center||[0,0], P=(x,y,z)=>new T.Vector3(x-c0[0],z,-(y-c0[1]));   // model x,y,z(up) feet -> scene
+  sc.add(new T.AmbientLight(0xffffff,.75)); const dl=new T.DirectionalLight(0xffffff,.6); dl.position.set(40,120,80); sc.add(dl);
+  const g=new T.GridHelper(700,70,0x3a2a2c,0x1d1718); sc.add(g);
+  const mat=(c,o=1)=>new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o===1});
+  const addBox=(x1,y1,x2,y2,z1,z2,c,op)=>{const m=new T.Mesh(new T.BoxGeometry(Math.abs(x2-x1),Math.abs(z2-z1),Math.abs(y2-y1)),mat(c,op));m.position.copy(P((x1+x2)/2,(y1+y2)/2,(z1+z2)/2));sc.add(m);return m};
+  (rig.boxes||[]).forEach(b=>addBox(b[0],b[1],b[2],b[3],b[4],b[5],b[6],b[7]??1));
+  (rig.lines||[]).forEach(l=>{const pts=l.p.map(p=>P(p[0],p[1],p[2]));sc.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineDashedMaterial({color:l.c,dashSize:2,gapSize:1.2})).computeLineDistances())});
+  const pick=[]; const sph=new T.SphereGeometry(1,14,10), cone=new T.ConeGeometry(1,1,20,1,true);
+  (rig.fx||[]).forEach(f=>{const ty=(rig.types||{})[f[0]]||{c:"#ffffff",s:.8}; const m=new T.Mesh(sph,new T.MeshBasicMaterial({color:ty.c})); m.scale.setScalar(ty.s||.8); m.position.copy(P(f[3],f[4],f[5])); m.userData={ch:f[1],ua:f[2],n:ty.n}; sc.add(m); pick.push(m);
+    if(ty.beam&&f[5]>3){const b=new T.Mesh(cone,new T.MeshBasicMaterial({color:ty.c,transparent:true,opacity:.13,side:T.DoubleSide,depthWrite:false})); b.scale.set(ty.beam,f[5],ty.beam); b.position.copy(P(f[3],f[4],f[5]/2)); sc.add(b)}});
+  const ct=new T.OrbitControls(cam,rn.domElement); const v=rig.view||{t:[0,5,0],e:[0,45,90]}; ct.target.set(v.t[0],v.t[1],v.t[2]); cam.position.set(v.e[0],v.e[1],v.e[2]); ct.maxPolarAngle=Math.PI/2-.03; ct.enableDamping=true; ct.minDistance=15; ct.maxDistance=420; ct.update();
+  const ray=new T.Raycaster(), tip=o.querySelector("#v3tip"); let dn=null;
+  rn.domElement.addEventListener("pointerdown",e=>dn=[e.clientX,e.clientY]);
+  rn.domElement.addEventListener("pointerup",e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>8)return; const r=rn.domElement.getBoundingClientRect(); ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},cam); ray.params.Points={threshold:2};
+    let best=null,bd=3.2; pick.forEach(m=>{const d=ray.ray.distanceToPoint(m.position); if(d<bd){bd=d;best=m}}); if(best){const u=best.userData,[uu,aa]=String(u.ua).split("/"); tip.innerHTML=`<b>${esc(u.n)}</b> &nbsp; ch ${esc(u.ch)} &nbsp; ${esc(uu)}.${String(aa||"").padStart(3,"0")}`; tip.classList.add("on")}});
+  const fit=()=>{if(!alive)return;const w=box.clientWidth,hh=box.clientHeight;cam.aspect=w/hh;cam.updateProjectionMatrix();rn.setSize(w,hh)}; addEventListener("resize",fit);
+  const loop=()=>{if(!alive){removeEventListener("resize",fit);rn.dispose();return} ct.update(); rn.render(sc,cam); raf=requestAnimationFrame(loop)}; loop();
 }
 function pickDept(){return new Promise(res=>{const o=sheet(`<div class="sheet-t">${t("planDept")}</div><div class="dgrid">${DEPTS.map(d=>`<button class="sbtn" data-d="${d}">${esc(dn(d))}</button>`).join("")}</div><button class="sbtn ghost" data-a="n">${t("cancel")}</button>`);
   const done=v=>{o.remove();res(v)}; o.onclick=e=>{if(e.target===o)done("")}; o.querySelector('[data-a="n"]').onclick=()=>done(""); o.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>done(b.dataset.d));})}
@@ -1297,7 +1336,7 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="24";
+const APP_VER="25";
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
