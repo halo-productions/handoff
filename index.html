@@ -1405,7 +1405,8 @@ init();
 }
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* auto-update: when the app comes back to the front, check for a newer version and reload by itself */
-const APP_VER="30";
+const APP_VER="31";
+try{document.body.insertAdjacentHTML("beforeend",`<div id="ver" style="position:fixed;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font:500 10px/1 system-ui;color:rgba(255,255,255,.32);z-index:1;pointer-events:none">v${APP_VER}</div>`)}catch{}
 async function checkVer(){ try{ const r=await fetch("version.txt?"+Date.now(),{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v||v===APP_VER) return;
     const typing=busy||screen==="new"||screen==="spot"||document.querySelector("#prof,#crop,.sheet-bg,.pv");
     if(!typing){ location.reload(); return; }
