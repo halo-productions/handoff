@@ -34,6 +34,26 @@
 
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY);
   const T = "docs";
+  // Each phone signs in silently and gets its own id. What it may see is decided on the server, not here.
+  const A = { uid: "", on: false, rules: false, admin: false };
+  const ready = (async () => {
+    try {
+      let { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        // Until the lock rules are installed on the server, stay exactly as before (no sign-in).
+        const probe = await sb.rpc("is_admin");
+        if (probe.error && (probe.error.code === "PGRST202" || /could not find|does not exist/i.test(probe.error.message || ""))) return;
+        const r = await sb.auth.signInAnonymously(); if (r.error) throw r.error; session = r.data.session;
+      }
+      A.uid = session.user.id; A.on = true;
+      const a = await sb.rpc("is_admin"); A.rules = !a.error; A.admin = a.data === true;
+    } catch { A.on = false; }
+  })();
+  window.haloAuth = {
+    ready, get uid() { return A.uid; }, get on() { return A.on; }, get rules() { return A.rules; }, get admin() { return A.admin; },
+    async claim(code) { const r = await sb.rpc("claim_admin", { code }); if (r.error) throw r.error; A.admin = r.data === true; return A.admin; },
+    async revokeAll(uid) { const r = await sb.from(T).delete().like("parent", "access/%").eq("id", uid); if (r.error) throw r.error; },
+  };
   const rid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   const parentOf = (p) => p.split("/").slice(0, -1).join("/");
   const idOf = (p) => p.split("/").pop();
@@ -131,5 +151,5 @@
     },
   };
 
-  window.claude = { use: async (name) => { await gate; return name === "db" ? db : name === "sample" ? sample : null; } };
+  window.claude = { use: async (name) => { await gate; await ready; return name === "db" ? db : name === "sample" ? sample : null; } };
 })();
